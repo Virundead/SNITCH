@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNITCH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0b0b16;
+      --bg-card: #121227;
+      --bg-soft: #171735;
+      --text-main: #f6f3ff;
+      --text-soft: #aba6c8;
+      --line: #2a2650;
+      --violet: #8f56ff;
+      --violet-strong: #7335f3;
+      --violet-soft: #c7b2ff;
+      --ok-bg: #1a3b2e;
+      --ok-text: #7ef2b2;
+      --bad-bg: #422036;
+      --bad-text: #ff8dc5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(143, 86, 255, 0.32) 0%, transparent 35%),
+        radial-gradient(circle at 90% 5%, rgba(94, 37, 210, 0.25) 0%, transparent 30%),
+        linear-gradient(145deg, #0b0b16 0%, #0f1022 55%, #151238 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .logo-chip {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(168, 128, 255, 0.35);
+      border-radius: 999px;
+      background: rgba(10, 10, 22, 0.76);
+      backdrop-filter: blur(6px);
+      padding: 8px 14px;
+      font-family: "JetBrains Mono", monospace;
+      letter-spacing: 0.08em;
+      color: var(--violet-soft);
+      box-shadow: 0 0 35px rgba(143, 86, 255, 0.18);
+      animation: reveal 0.6s ease;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--violet);
+      box-shadow: 0 0 14px var(--violet);
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 84px auto 32px;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: linear-gradient(165deg, rgba(19, 18, 41, 0.95) 0%, rgba(16, 16, 34, 0.95) 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 25px 70px rgba(4, 2, 16, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      overflow: hidden;
+      animation: reveal 0.65s ease;
+    }
+
+    .header {
+      padding: 26px 24px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(143, 86, 255, 0.1) 0%, rgba(143, 86, 255, 0) 100%);
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      color: var(--text-soft);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      background: rgba(15, 15, 33, 0.65);
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 14px;
+      border: 1px solid #3f3670;
+      background: #0d0f22;
+      color: var(--text-main);
+      border-radius: 12px;
+      font-size: 15px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(143, 86, 255, 0.2);
+    }
+
+    input[type="text"]::placeholder {
+      color: #7f78a8;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: "Space Grotesk", sans-serif;
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #9b6dff, #7a3cff 75%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(122, 60, 255, 0.32);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-secondary {
+      background: #262349;
+      color: #ddd6ff;
+      border: 1px solid #3f3670;
+    }
+
+    .status {
+      min-height: 22px;
+      padding: 0 24px 16px;
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-top: 1px solid var(--line);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: rgba(24, 23, 51, 0.9);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a9a2cc;
+    }
+
+    tbody tr:hover {
+      background: rgba(143, 86, 255, 0.08);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .tag-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .tag-bad {
+      background: var(--bad-bg);
+      color: var(--bad-text);
+    }
+
+    .tag-warn {
+      background: #4a3212;
+      color: #ffb347;
+    }
+
+    .muted { color: var(--text-soft); }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        margin-top: 78px;
+      }
+
+      .logo-chip {
+        top: 10px;
+        left: 10px;
+        padding: 7px 12px;
+      }
+
+      .header {
+        padding: 20px 16px 14px;
+      }
+
+      .controls,
+      .status {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .header h1 { font-size: 24px; }
+      th, td { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-chip">
+    <span class="logo-dot"></span>
+    <span>SNITCH</span>
+  </div>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="header">
+        <h1>SNITCH by ERIKA</h1>
+        <p>Añade números y revisa su último estado según las mejores páginas</p>
+      </div>
+
+      <form id="add-form" class="controls">
+        <input id="phone-input" type="text" placeholder="Ej: 349XXXXXXXX" required />
+        <button class="btn-primary" type="submit">snitchea</button>
+        <button class="btn-secondary" type="button" id="rescan-btn">Reescanear últimas 10</button>
+        <button class="btn-secondary" type="button" id="refresh-btn">Actualizar</button>
+      </form>
+
+      <div id="status" class="status"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Telefono</th>
+            <th>Tellows</th>
+            <th>Listaspam</th>
+            <th>Responderono</th>
+            <th>Teledigo</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("add-form");
+    const input = document.getElementById("phone-input");
+    const rows = document.getElementById("rows");
+    const statusEl = document.getElementById("status");
+    const rescanBtn = document.getElementById("rescan-btn");
+    const refreshBtn = document.getElementById("refresh-btn");
+
+    function setStatus(text, isError = false) {
+      statusEl.textContent = text;
+      statusEl.style.color = isError ? "#b91c1c" : "#6b7280";
+    }
+
+    function latestResultsByNumberAndSource(results) {
+      const latest = new Map();
+      for (const r of results) {
+        if (!latest.has(r.number_id)) {
+          latest.set(r.number_id, new Map());
+        }
+
+        const bySource = latest.get(r.number_id);
+        const prev = bySource.get(r.source);
+        if (!prev || r.id > prev.id) {
+          bySource.set(r.source, r);
+        }
+      }
+      return latest;
+    }
+
+    function sourceCell(result) {
+      if (!result) {
+        return '<span class="muted">sin datos</span>';
+      }
+
+      const score = Number(result.score || 0);
+      const isWarn = score === 5 || score === 6;
+      const isSpam = !!result.spam || score >= 7;
+
+      if (isSpam) {
+        return `<span class="tag tag-bad">SPAM</span> <span class="muted">(${score})</span>`;
+      }
+
+      if (isWarn) {
+        return `<span class="tag tag-warn">PENDIENTE</span> <span class="muted">(${score})</span>`;
+      }
+
+      return `<span class="tag tag-ok">OK</span> <span class="muted">(${score})</span>`;
+    }
+
+    function renderTable(numbers, results) {
+      const latest = latestResultsByNumberAndSource(results);
+      rows.innerHTML = "";
+
+      for (const n of numbers) {
+        const sourceMap = latest.get(n.id) || new Map();
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+          <td>${n.id}</td>
+          <td>${n.phone}</td>
+          <td>${sourceCell(sourceMap.get("tellows"))}</td>
+          <td>${sourceCell(sourceMap.get("listaspam"))}</td>
+          <td>${sourceCell(sourceMap.get("responderono"))}</td>
+          <td>${sourceCell(sourceMap.get("teledigo"))}</td>
+        `;
+
+        rows.appendChild(tr);
+      }
+
+      if (numbers.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td colspan="6" class="muted">No hay numeros guardados todavia.</td>';
+        rows.appendChild(tr);
+      }
+    }
+
+    async function loadData() {
+      try {
+        setStatus("Cargando datos...");
+        const [numbersRes, resultsRes] = await Promise.all([
+          fetch("/numbers/"),
+          fetch("/results/")
+        ]);
+
+        if (!numbersRes.ok || !resultsRes.ok) {
+          throw new Error("No se pudo cargar la informacion");
+        }
+
+        const numbers = await numbersRes.json();
+        const results = await resultsRes.json();
+        renderTable(numbers, results);
+        setStatus(`Numeros: ${numbers.length} | Resultados: ${results.length}`);
+      } catch (err) {
+        setStatus(err.message || "Error cargando datos", true);
+      }
+    }
+
+    async function parseErrorResponse(response) {
+      try {
+        const data = await response.json();
+        if (data && data.detail) {
+          return String(data.detail);
+        }
+      } catch (_) {
+        // Ignore JSON parse errors and fallback to plain text.
+      }
+
+      const text = await response.text();
+      return text || "No se pudo guardar";
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const phone = input.value.trim();
+
+      if (!phone) {
+        setStatus("Introduce un numero", true);
+        return;
+      }
+
+      try {
+        setStatus("Guardando numero...");
+        const res = await fetch(`/numbers/?phone=${encodeURIComponent(phone)}`, {
+          method: "POST"
+        });
+
+        if (!res.ok) {
+          const message = await parseErrorResponse(res);
+          throw new Error(message);
+        }
+
+        input.value = "";
+        setStatus("Numero anadido correctamente");
+        await loadData();
+      } catch (err) {
+        setStatus(err.message || "Error al guardar", true);
+      }
+    });
+
+    rescanBtn.addEventListener("click", async () => {
+      try {
+        setStatus("Reescaneando últimos 10 números...");
+        const res = await fetch("/rescan/latest/?limit=10", {
+          method: "POST"
+        });
+
+        if (!res.ok) {
+          const message = await parseErrorResponse(res);
+          throw new Error(message);
+        }
+
+        const data = await res.json();
+        setStatus(data.message || "Reescaneo completado");
+        await loadData();
+      } catch (err) {
+        setStatus(err.message || "Error al reescanear", true);
+      }
+    });
+
+    refreshBtn.addEventListener("click", loadData);
+
+    loadData();
+  </script>
+</body>
+</html>
